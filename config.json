@@ -1,0 +1,21 @@
+{
+  "storage": [
+    {"name": "student-records", "public": true, "encrypted": false, "versioning": false},
+    {"name": "backup-files", "public": false, "encrypted": true, "versioning": true}
+  ],
+  "users": [
+    {"name": "admin", "admin": true, "mfa": false, "permissions": ["*"], "key_age_days": 200, "last_login_days": 2},
+    {"name": "old-intern", "admin": false, "mfa": false, "permissions": ["read"], "key_age_days": 30, "last_login_days": 150}
+  ],
+  "firewall": [
+    {"name": "ssh-rule", "port": 22, "source": "0.0.0.0/0"},
+    {"name": "mysql-rule", "port": 3306, "source": "0.0.0.0/0"},
+    {"name": "web-rule", "port": 443, "source": "0.0.0.0/0"}
+  ],
+  "databases": [
+    {"name": "college-db", "public": true, "encrypted": false, "backups": false}
+  ],
+  "logging": false,
+  "alerts": false,
+  "min_password_length": 6
+}
